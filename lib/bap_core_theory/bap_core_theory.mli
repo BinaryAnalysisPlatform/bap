@@ -2765,7 +2765,7 @@ module Theory : sig
                            | x % y : if not mx /\ not my
                            | neg (neg x % y) if mx /\ not my
             x smodulo y = <
-                           | neg (x % (neg y)) if not mx /\ my
+                           | x % (neg y) if not mx /\ my
                            | neg (neg x % neg y) mod m if mx /\ my
                            \
 

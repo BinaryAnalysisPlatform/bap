@@ -177,13 +177,13 @@ let rem x y m =
 let srem x y m = match msb x m, msb y m with
   | false,false -> rem x y m
   | true,false -> neg (rem (neg x m) y m) m
-  | false,true -> neg (rem x (neg y m) m) m
+  | false,true -> rem x (neg y m) m
   | true,true -> neg (rem (neg x m) (neg y m) m) m
 [@@inline]
 
 (* 2's complement signed remained (sign follows the divisor) *)
 let smod s t m =
-  let u = rem s t m in
+  let u = rem (abs s m) (abs t m) m in
   if Z.(u = zero) then u
   else match msb s m, msb t m with
     | false,false -> u
