@@ -151,7 +151,7 @@ module type S = sig
                         | rem x y mod m : if not mx /\ not my
                         | neg (rem (neg x) y) mod m if mx /\ not my
       x srem y mod m = <
-                        | neg (rem x (neg y)) mod m if not mx /\ my
+                        | rem x (neg y) mod m if not mx /\ my
                         | neg (rem (neg x) (neg y)) mod m if mx /\ my
                         \
 
@@ -178,13 +178,13 @@ module type S = sig
                         | u if not mx /\ not my
                         | add (neg u) y mod m if mx /\ not my
                    v = <
-                        | add u x mod m if not mx /\ my
+                        | add u y mod m if not mx /\ my
                         | neg u mod m if mx /\ my
                         \
 
       where mx = msb x mod m,
         and my = msb y mod m,
-        and u = rem s t mod m.
+        and u = rem (abs x) (abs y) mod m.
       v}
   *)
   val smod : t -> t -> t m
